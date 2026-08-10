@@ -1,3 +1,6 @@
 .DS_Store
 .bootstrap/
 .vercel/
+
+# Gate evidence is a generated artifact, never a tracked file.
+evidence.json

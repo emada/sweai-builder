@@ -13,6 +13,12 @@ For every mandatory gate:
 5. Run the clean gate and require success.
 6. Record the probe, expected failure, actual result, and cleanup evidence in `docs/quality/gates.md`.
 
+## Evidence is derived, not asserted
+
+Never write a gate result from memory, from a previous run, or from an implementer's summary. Derive every published gate claim from an execution that is stamped with the commit it describes, and refuse to present it once the head moves. `06-tools/evidence/generate-evidence.mjs` implements this for npm-based products; any equivalent mechanism must keep the same properties: run every declared gate, fail closed on a gate that cannot run, and never republish captured output.
+
+A claim that survives the commit it described is the most common form of false evidence.
+
 ## Mandatory failure conditions
 
 A gate is failing, even when its process exits successfully, if it:

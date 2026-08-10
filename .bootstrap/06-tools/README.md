@@ -31,6 +31,7 @@ Changing a tool does not change the rule. It only changes the control implementa
 - `01-typescript-web-profile.md`: baseline for a small TypeScript web application.
 - `02-high-velocity-typescript-monorepo.md`: optional contract-first profile for a fleet-capable monorepo.
 - `03-tailwind-css.md`: default Tailwind CSS v4 styling profile for compatible new web interfaces.
+- `evidence/`: zero-dependency gate runner that derives pull-request evidence from an actual execution and refuses to describe an obsolete head.
 - `github/`: declarative GitHub repository settings applied and verified through `gh`.
 - `vercel/`: Vercel project, Git integration, preview, and production-branch operating profile.
 

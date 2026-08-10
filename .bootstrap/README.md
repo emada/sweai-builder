@@ -17,6 +17,14 @@ The product root contains these initial entry-point files:
 
 Do not create `SPEC.md` initially. The first `run` completes the operational availability checkpoint, then starts a Human + Lead Agent discovery loop and drafts the specification using `templates/SPEC.md`. Implementation begins only after explicit human approval of the specification, plan, and execution contract.
 
+## Current scope and known gaps
+
+SWEAI Builder is a **delivery** contract: it governs an agent that changes software, from discovery to a reviewed, green pull request awaiting human merge approval.
+
+**It does not yet support observability and operations correctly, and does not pretend to.** The lifecycle ends at merge: there is no telemetry or alerting profile, no incident-evidence collection, and no runtime authorization vocabulary. Until that lands, every action against a running production system is a human action, and improvising a local operations policy is prohibited.
+
+`ROADMAP.md` catalogues the known gaps, what the next versions add, and the trigger that makes each one worth building.
+
 ## Operating sequence
 
 ```text
@@ -80,6 +88,7 @@ The advanced workflow depends on five mechanisms:
 | `07-project-adoption` | Project adoption checklist and agent instructions |
 | `templates` | Structures for `SPEC.md`, `PLAN.md`, `EXECUTION.md`, task packets, and other agent-generated artifacts |
 | `install-project.sh` | Initializes a product and installs `sweai-builder` as a pinned `.ai-engineering` submodule |
+| `ROADMAP.md` | Current scope, known gaps, next versions, and explicit non-goals |
 
 The canonical source is the separate `sweai-builder` repository. Product repositories contain only `.gitmodules`, the pinned `.ai-engineering` gitlink, and small project-root loader or provider artifacts generated from the approved templates.
 

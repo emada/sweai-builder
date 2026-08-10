@@ -15,6 +15,8 @@ Start read-only in a fresh, isolated context with no implementation assignment. 
 
 ## Inputs to inspect
 
+Start from the evidence packet the lead agent collected under `review-evidence/<head-sha>/`. Read its `manifest.json` first. Where the manifest records evidence as absent or stale, treat the corresponding claim as unverified rather than satisfied.
+
 1. the actual base-to-head diff;
 2. the exact current head SHA supplied in the task;
 3. `SPEC.md`;

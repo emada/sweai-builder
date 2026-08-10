@@ -33,6 +33,8 @@ Operating rules:
 
 ## Review inputs
 
+Collect the packet before invoking the reviewer, using `06-tools/evidence/collect-review-evidence.sh`. It runs allowlisted read-only commands and writes a fixed-schema directory, so every round starts from the same shape and the review stays reconstructable afterwards. A packet assembled ad hoc makes round 3 and round 5 incomparable.
+
 The reviewer must inspect:
 
 - the actual base-to-head diff;

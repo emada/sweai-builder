@@ -4,3 +4,4 @@
 
 # Gate evidence is a generated artifact, never a tracked file.
 evidence.json
+review-evidence/

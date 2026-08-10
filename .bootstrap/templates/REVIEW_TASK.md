@@ -13,6 +13,8 @@ You are the specialized reviewer for this change. You did not implement it. This
 
 ## Inputs
 
+The lead agent collects a fixed-schema evidence packet with `06-tools/evidence/collect-review-evidence.sh` before invoking this task. Read `manifest.json` first; it records the base, the head, and which evidence is present. Absent evidence is recorded as absent and must be treated as unknown, never as satisfied.
+
 Inspect:
 
 1. the actual base-to-head diff;

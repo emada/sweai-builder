@@ -51,6 +51,30 @@ Availability preflight: Pending / Ready
 
 Complete this section before reading `GOAL.md`. Both `gh` and `vercel` must be installed and authenticated, and Vercel CLI telemetry must be disabled. Prefer read-only CLI or API evidence over questions except for the explicitly approved local telemetry opt-out. The human performs global installation and interactive login; do not create external resources or purchase a plan during this preflight.
 
+## Authorization model
+
+Apply `01-operating-model/06-evidence-gated-authorization.md`. Every `Yes` below is a ceiling, not a grant: the action is permitted only while its named signature holds at the moment it runs.
+
+| Action | Required signature | Enforced by |
+| --- | --- | --- |
+| Publish gate evidence | `evidence-current` | `06-tools/evidence/generate-evidence.mjs verify` |
+| Publish a review verdict | `review-current` | `06-tools/github/publish-claude-review.sh` |
+| Apply repository governance | `ruleset-verified` | `06-tools/github/apply-repository-ruleset.sh` |
+
+- Highest autonomy level authorized: 0 / 1 / 2 / 3
+- New actions introduced without a named signature: None
+
+### Runtime operations
+
+SWEAI Builder does not yet model authorization for operating a running system. Until `ROADMAP.md` item 1 lands, the following remain level 4 and are performed by a human:
+
+- Read production telemetry, logs, or traces: Human only
+- Execute a runbook or rollback: Human only
+- Restart, scale, or reconfigure a running service: Human only
+- Silence, suppress, or edit an alert: Human only
+
+Record here if this product genuinely needs operational autonomy; that need is a signal it has outgrown the current version.
+
 ## Autonomous execution
 
 - Continue through all approved plan slices without pausing between slices: Yes / No

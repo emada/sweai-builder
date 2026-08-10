@@ -66,6 +66,34 @@ Never commit `evidence.json` or the rendered report. Writing a tracked evidence 
 
 Failure output is retained in the JSON as a truncated tail for local diagnosis. It is deliberately absent from the rendered Markdown.
 
+## Review evidence
+
+`collect-review-evidence.sh` builds the packet the mandatory semantic reviewer starts from. It runs allowlisted read-only commands and writes a fixed-schema directory before any model is involved:
+
+```bash
+.ai-engineering/.bootstrap/06-tools/evidence/collect-review-evidence.sh origin/main
+```
+
+```text
+review-evidence/<head-sha>/
+  manifest.json      schema, base, head, generation time, inventory
+  commits.txt        base..head, oldest first
+  changed-files.txt  paths changed between base and head
+  diff.patch         the actual base-to-head diff
+  gates.json         gate evidence, only when it describes this head
+  submodule.json     .ai-engineering installation integrity
+  checks.json        provider check status, when reachable
+  artifacts.json     which approved product artifacts exist, by path
+```
+
+Three properties make the packet trustworthy:
+
+- **Same shape every round.** When the lead agent assembles context ad hoc, review round 3 and round 5 are not comparable and the review cannot be reconstructed later.
+- **Absent is recorded, not omitted.** Gate evidence describing another commit is reported as `stale` and excluded rather than copied in. A missing submodule reports `modeValid: false`, never an empty field the reader may misread as fine.
+- **An explicit base is honoured or refused.** Passing a base that does not resolve is an error; substituting a different one would produce a packet describing a comparison nobody requested.
+
+The collector gathers evidence. It does not judge, and it never invokes a model.
+
 ## Relationship to the other controls
 
 This tool records that gates ran and what they returned. It does not establish that a gate is effective — that is the negative-probe cycle in `02-quality/04-control-effectiveness.md`, whose result belongs in `docs/quality/gates.md`. Passing evidence over an ineffective gate is still a failing control.
@@ -74,10 +102,13 @@ The rendered report uses the marker `<!-- sweai-builder-evidence -->` so a pull-
 
 ## Proof
 
-`test-evidence.sh` runs 24 negative probes over temporary local Git repositories: stale head, dirty worktree, missing script, zero gates, absent repository, foreign schema, failing result, no short-circuit on the first failure, and no gate output in the published report.
-
 ```bash
-.bootstrap/06-tools/evidence/test-evidence.sh
+.bootstrap/06-tools/evidence/test-evidence.sh         # 24 probes
+.bootstrap/06-tools/evidence/test-review-evidence.sh  # 31 probes
 ```
+
+`test-evidence.sh` probes stale head, dirty worktree, missing script, zero gates, absent repository, foreign schema, failing result, no short-circuit on the first failure, and no gate output in the published report.
+
+`test-review-evidence.sh` probes the fixed schema, that every emitted JSON parses, no diff to review, absent repository, an unresolvable base, stale gate evidence excluded, current gate evidence included, a missing submodule reported rather than assumed valid, and that the collector invokes no model or network command.
 
 The probes run in this repository, not in every consuming product. A product still proves that its own gates inspect their intended scope.

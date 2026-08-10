@@ -194,6 +194,8 @@ After integration or release:
 3. Preserve `GOAL.md`; record learning under `docs/product/experiments/` and propose a reviewed `SPEC.md` revision when direction changes.
 4. Begin another human-approved loop when needed.
 
+This phase observes outcomes. It does not govern operating a running system. This contract has no vocabulary for reading production telemetry, executing a runbook, rolling back a release, restarting or scaling a service, or silencing an alert. Treat every such action as level 4 in `contract:01-operating-model/06-evidence-gated-authorization.md`, record the absence in `EXECUTION.md`, and apply `contract:ROADMAP.md` instead of inventing a local operations policy.
+
 ## Engineering rules
 
 - Every merged change has one accountable human owner.
@@ -208,6 +210,8 @@ After integration or release:
 - Do not add dependencies, external services, analytics, personal-data collection, or privileged integrations without explicit approval and a stated trade-off.
 - A generic monetary ceiling does not authorize procurement. Never accept paid terms, start a paid-converting trial, add billing details, purchase a subscription, upgrade a plan, or create a recurring commitment for the human. Record the decision and require the human to perform it explicitly.
 - Do not modify production infrastructure or deploy without explicit authorization.
+- Authorize actions by evidence, not by confidence. Apply `contract:01-operating-model/06-evidence-gated-authorization.md`: pair every granted action with a named, machine-checkable signature defined beforehand.
+- Where `contract:ROADMAP.md` records a known gap, escalate. Do not improvise a local policy and present it as satisfying this contract.
 - Do not use automatic dynamic workflows or spawn an implementation fleet before fleet readiness, regardless of the selected model effort mode.
 - Do not bypass the delivery pipeline when it is defined as the only path to production.
 - Do not claim that a remote repository rule, secret, integration, environment, or deployment policy is configured merely because its desired-state file exists locally. Verify live external state through an authenticated API or CLI.
@@ -232,6 +236,7 @@ Read when present and relevant:
 - `docs/security/threat-model.md`;
 - `docs/privacy/assessment.md`;
 - applicable ADRs under `docs/architecture/`;
+- `contract:ROADMAP.md` for current scope, known gaps, and prohibited improvisation;
 - applicable policies under `contract:01-operating-model/` through `contract:05-delivery-architecture/`;
 - the adopted tool profile under `contract:06-tools/`.
 

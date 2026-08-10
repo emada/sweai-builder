@@ -28,7 +28,7 @@ Operating rules:
 - Give the reviewer the base SHA, the exact current head SHA, the actual diff, approved product artifacts, gates, and applicable risk documents.
 - Do not prime it with the implementer's conclusion. Implementation summaries may be context, never the evidence source.
 - The reviewer reports findings; the lead agent or orchestrator owns corrections.
-- After corrections, review the new head. A pass on an obsolete commit is not evidence.
+- After corrections, review the new head. A pass on an obsolete commit is not evidence, regardless of how small the correction was. A `P3` fix still moves the head, and the verdict for the previous head does not transfer to it.
 - Post or update a concise English review summary on the pull request when external comments are authorized.
 
 ## Review inputs

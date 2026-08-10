@@ -125,6 +125,8 @@ The submodule checkout is a real working copy of the canonical `sweai-builder` r
 
 Edits in a different checkout of `sweai-builder` do not mutate product repositories automatically. That kind of invisible cross-project drift is intentionally prohibited.
 
+When a product advances the gitlink, its review packet includes the engine's own commits and diff, so the dependency update is reviewed as the change it is rather than as a one-line pointer move. The canonical repository additionally carries its own `.claude/agents/semantic-reviewer.md`, scoped to engine concerns: contract coherence, both loader roles, probe coverage, consumer impact, and portability.
+
 Do not make central changes take effect silently across every project. Publish the SWEAI Builder change, update each product's pinned submodule commit, and merge that pointer update through a normal dependency-update pull request:
 
 ```bash

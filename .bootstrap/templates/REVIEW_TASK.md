@@ -15,6 +15,8 @@ You are the specialized reviewer for this change. You did not implement it. This
 
 The lead agent collects a fixed-schema evidence packet with `06-tools/evidence/collect-review-evidence.sh` before invoking this task. Read `manifest.json` first; it records the base, the head, and which evidence is present. Absent evidence is recorded as absent and must be treated as unknown, never as satisfied.
 
+When the packet contains `dependency-update.json`, the `.ai-engineering` gitlink moved, was added, or was removed. The parent diff shows only a one-line pointer change, so review `dependency-update.patch` and `dependency-commits.txt` as part of this change. If `bothCommitsReachableLocally` is `false`, the engine change is unreviewed: report that as a finding rather than passing the pointer move.
+
 Inspect:
 
 1. the actual base-to-head diff;

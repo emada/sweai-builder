@@ -140,5 +140,41 @@ tracked="$(git -C "${P}" status --porcelain)"
 [[ -z "${tracked}" ]] && ok 'collecting leaves the worktree clean' || no 'worktree clean' "${tracked}"
 
 echo
+echo '--- probe 12: a gitlink move emits the engine diff, not just the pointer ---'
+ENGINE="${WORK}/engine"
+mkdir -p "${ENGINE}"; git -C "${ENGINE}" init -q -b main
+printf 'v1\n' > "${ENGINE}/AGENTS.md"; git -C "${ENGINE}" add -A; git -C "${ENGINE}" commit -qm 'engine v1'
+P="$(make_repo dep-update)"
+git -C "${P}" checkout -q main
+git -C "${P}" -c protocol.file.allow=always submodule add -q "${ENGINE}" .ai-engineering 2>/dev/null
+git -C "${P}" commit -qm 'pin the engine'
+git -C "${P}" checkout -q -B feature
+printf 'v2 with a real change\n' > "${ENGINE}/AGENTS.md"
+git -C "${ENGINE}" add -A; git -C "${ENGINE}" commit -qm 'engine v2: a change worth reviewing'
+git -C "${P}/.ai-engineering" -c protocol.file.allow=always fetch -q origin main
+git -C "${P}/.ai-engineering" -c advice.detachedHead=false checkout -q FETCH_HEAD
+git -C "${P}" add .ai-engineering; git -C "${P}" commit -qm 'chore(deps): advance the engine'
+( cd "${P}" && bash "${COLLECTOR}" main >/dev/null 2>&1 )
+OUT="${P}/review-evidence/$(git -C "${P}" rev-parse HEAD)"
+state="$(node -e "console.log(require('${OUT}/manifest.json').dependencyUpdate)" 2>/dev/null)"
+[[ "${state}" == 'collected' ]] && ok 'manifest reports the dependency update as collected' || no 'dependency state' "got ${state}"
+[[ -f "${OUT}/dependency-update.patch" ]] && ok 'emits the engine diff' || no 'engine diff emitted'
+grep -q 'v2 with a real change' "${OUT}/dependency-update.patch" 2>/dev/null && ok 'the engine diff contains the actual engine change' || no 'engine diff content'
+grep -q 'engine v2' "${OUT}/dependency-commits.txt" 2>/dev/null && ok 'lists the engine commits behind the pointer move' || no 'engine commit list'
+json_ok "${OUT}/dependency-update.json" && ok 'dependency-update.json is valid JSON' || no 'dependency json parse'
+# the parent diff alone would have shown only the pointer
+grep -q 'v2 with a real change' "${OUT}/diff.patch" && no 'parent diff shows only the pointer move' 'parent diff contained engine content' || ok 'parent diff shows only the pointer move, as expected'
+
+echo
+echo '--- probe 13: an unchanged gitlink emits no dependency evidence ---'
+P="$(make_repo no-dep-change)"
+printf 'x\n' > "${P}/x.txt"; git -C "${P}" add -A; git -C "${P}" commit -qm 'product change'
+( cd "${P}" && bash "${COLLECTOR}" main >/dev/null 2>&1 )
+OUT="${P}/review-evidence/$(git -C "${P}" rev-parse HEAD)"
+state="$(node -e "console.log(require('${OUT}/manifest.json').dependencyUpdate)")"
+[[ "${state}" == 'unchanged' ]] && ok 'manifest reports the dependency as unchanged' || no 'unchanged state' "got ${state}"
+[[ ! -f "${OUT}/dependency-update.json" ]] && ok 'emits no dependency evidence when nothing moved' || no 'spurious dependency evidence'
+
+echo
 echo "RESULT: ${PASS} passed, ${FAIL} failed"
 [[ ${FAIL} -eq 0 ]]

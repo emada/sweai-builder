@@ -84,12 +84,19 @@ review-evidence/<head-sha>/
   submodule.json     .ai-engineering installation integrity
   checks.json        provider check status, when reachable
   artifacts.json     which approved product artifacts exist, by path
+
+  dependency-update.json     only when the .ai-engineering gitlink moved
+  dependency-commits.txt     the engine commits that move introduced
+  dependency-update.patch    the engine diff behind the one-line pointer move
 ```
+
+A dependency update is the case a parent diff hides: advancing SWEAI Builder appears as a single changed line, so an engine change would otherwise be reviewed more weakly than a product change. The collector detects the move and emits the submodule's own commits and diff. When both commits are not reachable locally it says so, and the reviewer must treat the engine change as unreviewed rather than approve the pointer.
 
 Three properties make the packet trustworthy:
 
 - **Same shape every round.** When the lead agent assembles context ad hoc, review round 3 and round 5 are not comparable and the review cannot be reconstructed later.
 - **Absent is recorded, not omitted.** Gate evidence describing another commit is reported as `stale` and excluded rather than copied in. A missing submodule reports `modeValid: false`, never an empty field the reader may misread as fine.
+- **A hidden change is surfaced.** A gitlink move, addition, or removal is detected and its real diff emitted; the pointer alone is never presented as the change.
 - **An explicit base is honoured or refused.** Passing a base that does not resolve is an error; substituting a different one would produce a packet describing a comparison nobody requested.
 
 The collector gathers evidence. It does not judge, and it never invokes a model.
@@ -104,11 +111,11 @@ The rendered report uses the marker `<!-- sweai-builder-evidence -->` so a pull-
 
 ```bash
 .bootstrap/06-tools/evidence/test-evidence.sh         # 24 probes
-.bootstrap/06-tools/evidence/test-review-evidence.sh  # 31 probes
+.bootstrap/06-tools/evidence/test-review-evidence.sh  # 39 probes
 ```
 
 `test-evidence.sh` probes stale head, dirty worktree, missing script, zero gates, absent repository, foreign schema, failing result, no short-circuit on the first failure, and no gate output in the published report.
 
-`test-review-evidence.sh` probes the fixed schema, that every emitted JSON parses, no diff to review, absent repository, an unresolvable base, stale gate evidence excluded, current gate evidence included, a missing submodule reported rather than assumed valid, and that the collector invokes no model or network command.
+`test-review-evidence.sh` probes the fixed schema, that every emitted JSON parses, no diff to review, absent repository, an unresolvable base, stale gate evidence excluded, current gate evidence included, a missing submodule reported rather than assumed valid, a gitlink move emitting the engine diff while the parent diff shows only the pointer, and that the collector invokes no model or network command.
 
 The probes run in this repository, not in every consuming product. A product still proves that its own gates inspect their intended scope.

@@ -23,6 +23,9 @@
 #   submodule.json     .ai-engineering installation integrity
 #   checks.json        provider check status for the head, when reachable
 #   artifacts.json     which approved product artifacts exist, by path
+#   dependency-update.json     when the .ai-engineering gitlink moved
+#   dependency-commits.txt     the engine commits that move introduced
+#   dependency-update.patch    the engine diff behind the one-line pointer move
 
 set -euo pipefail
 
@@ -127,6 +130,53 @@ cat > "${out}/submodule.json" <<EOF
 }
 EOF
 
+# A dependency update appears in the parent diff as a one-line gitlink move.
+# Without the submodule's own diff, a reviewer sees that the pointer changed and
+# nothing about what changed, so engine changes would be reviewed more weakly
+# than product changes. Emit the real evidence.
+dependency_state='unchanged'
+base_gitlink="$(git ls-tree "${base_sha}" -- .ai-engineering 2>/dev/null | awk '{print $3}')"
+head_gitlink="$(git ls-tree HEAD -- .ai-engineering 2>/dev/null | awk '{print $3}')"
+dependency_note=''
+reachable='false'
+
+if [[ -z "${base_gitlink}" && -n "${head_gitlink}" ]]; then
+  dependency_state='added'
+  dependency_note='The dependency is introduced by this change. There is no previous commit to diff against; review the pinned commit itself and the installation integrity in submodule.json.'
+elif [[ -n "${base_gitlink}" && -z "${head_gitlink}" ]]; then
+  dependency_state='removed'
+  dependency_note='The dependency is REMOVED by this change. Confirm this is intended and that no vendored or symlinked replacement was introduced.'
+elif [[ -n "${base_gitlink}" && "${base_gitlink}" != "${head_gitlink}" ]]; then
+  dependency_state='changed'
+  dependency_note='The parent diff shows only the pointer move. dependency-update.patch holds the actual change and dependency-commits.txt lists it commit by commit.'
+
+  if [[ -d .ai-engineering ]] &&
+    git -C .ai-engineering cat-file -e "${base_gitlink}^{commit}" 2>/dev/null &&
+    git -C .ai-engineering cat-file -e "${head_gitlink}^{commit}" 2>/dev/null; then
+    reachable='true'
+    git -C .ai-engineering log --reverse --format='%H%x09%an%x09%ad%x09%s' --date=iso-strict \
+      "${base_gitlink}..${head_gitlink}" > "${out}/dependency-commits.txt" 2>/dev/null || true
+    git -C .ai-engineering diff "${base_gitlink}" "${head_gitlink}" \
+      > "${out}/dependency-update.patch" 2>/dev/null || true
+    dependency_state='collected'
+  else
+    dependency_note='Both commits are not reachable locally, so the engine change is UNREVIEWED and must not be treated as inspected. Run `git submodule update --init --recursive` and collect again.'
+  fi
+fi
+
+if [[ "${dependency_state}" != 'unchanged' ]]; then
+  cat > "${out}/dependency-update.json" <<EOF
+{
+  "mountPath": ".ai-engineering",
+  "state": "${dependency_state}",
+  "previousCommit": $([[ -n "${base_gitlink}" ]] && printf '"%s"' "${base_gitlink}" || echo null),
+  "newCommit": $([[ -n "${head_gitlink}" ]] && printf '"%s"' "${head_gitlink}" || echo null),
+  "bothCommitsReachableLocally": ${reachable},
+  "note": "${dependency_note}"
+}
+EOF
+fi
+
 # Provider check status is best-effort: absent evidence is recorded as absent
 # rather than silently omitted.
 checks_state='unavailable'
@@ -175,13 +225,14 @@ cat > "${out}/manifest.json" <<EOF
   "changedFileCount": $(wc -l < "${out}/changed-files.txt" | tr -d ' '),
   "gateEvidence": "${gates_state}",
   "providerChecks": "${checks_state}",
+  "dependencyUpdate": "${dependency_state}",
   "files": [
     "commits.txt",
     "changed-files.txt",
     "diff.patch",
     "submodule.json",
     "artifacts.json",
-    "checks.json"$([[ "${gates_state}" == 'current' ]] && printf ',\n    "gates.json"')
+    "checks.json"$([[ "${gates_state}" == 'current' ]] && printf ',\n    "gates.json"')$([[ "${dependency_state}" != 'unchanged' ]] && printf ',\n    "dependency-update.json"')$([[ "${dependency_state}" == 'collected' ]] && printf ',\n    "dependency-commits.txt",\n    "dependency-update.patch"')
   ]
 }
 EOF
@@ -193,3 +244,15 @@ echo "  $(wc -l < "${out}/changed-files.txt" | tr -d ' ') changed file(s), gate 
 if [[ "${gates_state}" == 'stale' ]]; then
   echo '  Gate evidence describes another commit and was deliberately excluded.' >&2
 fi
+
+case "${dependency_state}" in
+  collected)
+    echo "  Dependency update: ${base_gitlink:0:7} → ${head_gitlink:0:7}, engine diff collected." ;;
+  changed)
+    echo "  Dependency update ${base_gitlink:0:7} → ${head_gitlink:0:7} could NOT be diffed locally." >&2
+    echo '  Run: git submodule update --init --recursive, then collect again. Otherwise the engine change is unreviewed.' >&2 ;;
+  added)
+    echo "  Dependency added at ${head_gitlink:0:7}." ;;
+  removed)
+    echo "  Dependency REMOVED (was ${base_gitlink:0:7}). Confirm this is intended." >&2 ;;
+esac

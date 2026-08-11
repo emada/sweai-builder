@@ -67,6 +67,7 @@
 - [ ] Define proportional quality, security, privacy, architecture, delivery, and observability controls.
 - [ ] For a compatible new web UI, adopt Tailwind CSS or record why another styling system is required.
 - [ ] Create `docs/quality/gates.md` from the gate-catalog template.
+- [ ] Create `docs/engineering/learning-log.md` from `contract:templates/LEARNING_LOG.md`.
 - [ ] Record the AI model, reasoning effort, interface approval mode, dynamic-workflow policy, concurrency ceiling, and spend ceiling.
 
 ## Before the first merge
@@ -74,7 +75,8 @@
 - [ ] Types, formatting, lint, and baseline tests work.
 - [ ] Secret commits are blocked.
 - [ ] CI runs reproducible checks.
-- [ ] Every mandatory gate has passed a safe negative probe and a clean rerun.
+- [ ] `docs/engineering/learning-log.md` has a test that derives its counts from its own tables and fails when the stated value disagrees.
+- [ ] Every mandatory gate has passed a safe negative probe and a clean rerun, or a named exception with recorded human risk acceptance under `contract:02-quality/04-control-effectiveness.md`.
 - [ ] Controls fail closed when parsers, resolvers, scopes, or required binaries are unavailable.
 - [ ] `main` remains deployable.
 - [ ] A safe way exists to preview or test the change.

@@ -7,7 +7,7 @@ A feature is done only when:
 - acceptance criteria are demonstrated;
 - relevant tests pass;
 - mandatory gates pass;
-- mandatory gates have current negative-probe evidence that they inspect the intended scope;
+- mandatory gates have current negative-probe evidence that they inspect the intended scope or a named exception with recorded human risk acceptance under `contract:02-quality/04-control-effectiveness.md`;
 - security and privacy impact is assessed;
 - architectural boundaries remain valid;
 - the actual current-head diff received a specialized Claude semantic review in a fresh context;

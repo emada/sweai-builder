@@ -44,6 +44,9 @@ Evaluate:
 7. accessibility, performance, observability, operations, and rollback where applicable;
 8. accidental scope expansion and repository-language violations;
 9. `.ai-engineering` submodule integrity when it changes: mode `160000`, a reachable pinned commit, readable `.ai-engineering/AGENTS.md` and `.ai-engineering/.bootstrap/AGENTS.md`, and no symlink, vendored copy, or product-owned `.bootstrap/`.
+10. **a claim without a check** — a sentence asserting what the code does where nothing verifies it;
+11. **a guard that cannot fail** — a check that passes because it matches nothing;
+12. **a result that lands after the user moved on** — async work writing to shared state with no answer for the user having moved; a cancel function nothing calls is not a guard.
 
 ## Output contract
 
@@ -66,11 +69,20 @@ Then list findings ordered by `P0 Critical`, `P1 High`, `P2 Medium`, then `P3 Lo
 
 Also report test or negative-probe gaps and residual uncertainty.
 
-When the review passes without findings, the report is exactly:
+When the review passes without findings, the report keeps the header and adds
+nothing else:
 
 ```text
+Reviewed base: BASE_SHA
+Reviewed head: HEAD_SHA
 Verdict: PASS
+
 No findings.
 ```
+
+The header is required in every report, including this one:
+`06-tools/github/publish-claude-review.sh` refuses a report without
+`Reviewed head:`, because a verdict that does not name the commit it judged
+cannot be bound to one.
 
 Do not produce stylistic suggestions already enforced by formatters or linters. Do not include secrets or raw internal reasoning; this report may be published verbatim to the pull request. Do not implement the fixes in this review.

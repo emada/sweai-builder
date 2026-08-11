@@ -11,6 +11,24 @@ Static gates are necessary but cannot prove that a change satisfies product inte
 
 A read-only reviewer agent is an evaluation mechanism, not an implementation fleet. It is required before implementation-fleet readiness is established and does not consume an implementation-fleet slot conceptually.
 
+## Recurring classes the reviewer must look for
+
+Three defect shapes recurred throughout the first product to record them, and
+are invisible to static gates. Check each explicitly rather than hoping the diff
+makes them obvious.
+
+1. **A claim without a check.** Any sentence in the diff — commit message,
+   document, comment — that asserts what the code does, where nothing verifies
+   it. Apply `contract:02-quality/06-claim-accuracy.md`.
+2. **A guard that cannot fail.** A test, gate, assertion, or regular expression
+   that passes because it matches nothing. Ask what would have to change for it
+   to report a failure, and prefer to try it. Apply
+   `contract:02-quality/04-control-effectiveness.md`.
+3. **A result that lands after the user moved on.** Any asynchronous work whose
+   result writes to shared state needs an answer to "what if the user did
+   something else while this was in flight?" — and the answer must be wired, not
+   described in a comment. A cancel function that nothing calls is not a guard.
+
 ## Claude reviewer isolation
 
 The reviewer is a Claude Code custom subagent defined at `.claude/agents/semantic-reviewer.md`, generated from `templates/project-root/.claude/agents/semantic-reviewer.md`. It runs with:
@@ -63,6 +81,7 @@ Review the actual diff and supporting evidence, not only the implementer's summa
 - accidental scope expansion, dead code, and misleading abstractions;
 - non-English committed or provider-published engineering artifacts;
 - submodule integrity when `.ai-engineering` changes: mode `160000`, a reachable pinned commit, both readable loader layers, and no symlink or vendored `.bootstrap/` copy.
+- the three recurring classes named above: a claim without a check, a guard that cannot fail, and a result that lands after the user moved on.
 
 ## Report contract
 
@@ -83,12 +102,17 @@ Findings are ordered by `P0 Critical`, `P1 High`, `P2 Medium`, then `P3 Low`. Ea
 - smallest safe correction;
 - missing regression evidence where applicable.
 
-When the review produces no findings, the report is exactly:
+When the review produces no findings, the report keeps the header and adds the verdict:
 
 ```text
+Reviewed base: <base sha>
+Reviewed head: <head sha>
 Verdict: PASS
+
 No findings.
 ```
+
+The header is required in every report, including this one. `06-tools/github/publish-claude-review.sh` refuses a report without `Reviewed head:`, because a verdict that does not name the commit it judged cannot be bound to one.
 
 Do not report style issues already enforced by formatters or linters. Do not publish secrets or raw internal reasoning.
 
@@ -106,12 +130,12 @@ Never apply a suggested patch merely because a reviewer generated it. Validate t
 
 ## Severity and blocking policy
 
-| Severity | Meaning | Merge effect |
-| --- | --- | --- |
-| P0 Critical | Exploitable security/privacy failure, data loss, destructive behaviour, or fundamentally wrong outcome | Block and escalate immediately |
-| P1 High | Likely correctness, security, privacy, architecture, or acceptance-criteria failure | Block until fixed |
-| P2 Medium | Material maintainability, verification, operability, accessibility, or documentation defect | Block until fixed or explicitly accepted by the human |
-| P3 Low | Minor clarity, consistency, or optional improvement | Fix when safely in scope, otherwise explain and resolve |
+| Severity    | Meaning                                                                                                | Merge effect                                            |
+| ----------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| P0 Critical | Exploitable security/privacy failure, data loss, destructive behaviour, or fundamentally wrong outcome | Block and escalate immediately                          |
+| P1 High     | Likely correctness, security, privacy, architecture, or acceptance-criteria failure                    | Block until fixed                                       |
+| P2 Medium   | Material maintainability, verification, operability, accessibility, or documentation defect            | Block until fixed or explicitly accepted by the human   |
+| P3 Low      | Minor clarity, consistency, or optional improvement                                                    | Fix when safely in scope, otherwise explain and resolve |
 
 Provider labels such as Critical, High, Medium, and Low map to P0, P1, P2, and P3 unless repository policy defines a stricter mapping.
 

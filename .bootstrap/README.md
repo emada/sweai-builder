@@ -76,19 +76,19 @@ The advanced workflow depends on five mechanisms:
 
 ## Directory map
 
-| Directory                  | Purpose                                                                                                |
-| -------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `00-orientation`           | Adoption order and usage rules                                                                         |
-| `01-operating-model`       | Human accountability and agent boundaries                                                              |
-| `02-quality`               | Quality policy, layered gates, automated semantic review, and control-effectiveness proof              |
-| `03-security-privacy`      | Security, privacy, GDPR, and supply chain policy                                                       |
-| `04-product`               | Product discovery and experiments                                                                      |
-| `05-delivery-architecture` | Architecture, delivery, observability, and optional parallel-agent boundaries                          |
-| `06-tools`                 | Replaceable baseline, high-velocity, and provider automation profiles                                  |
-| `07-project-adoption`      | Project adoption checklist and agent instructions                                                      |
-| `templates`                | Structures for `SPEC.md`, `PLAN.md`, `EXECUTION.md`, task packets, and other agent-generated artifacts |
-| `install-project.sh`       | Initializes a product and installs `sweai-builder` as a pinned `.ai-engineering` submodule             |
-| `ROADMAP.md`               | Current scope, known gaps, next versions, and explicit non-goals                                       |
+| Directory | Purpose |
+| --- | --- |
+| `00-orientation` | Adoption order and usage rules |
+| `01-operating-model` | Human accountability and agent boundaries |
+| `02-quality` | Quality policy, layered gates, automated semantic review, and control-effectiveness proof |
+| `03-security-privacy` | Security, privacy, GDPR, and supply chain policy |
+| `04-product` | Product discovery and experiments |
+| `05-delivery-architecture` | Architecture, delivery, observability, and optional parallel-agent boundaries |
+| `06-tools` | Replaceable baseline, high-velocity, and provider automation profiles |
+| `07-project-adoption` | Project adoption checklist and agent instructions |
+| `templates` | Structures for `SPEC.md`, `PLAN.md`, `EXECUTION.md`, task packets, and other agent-generated artifacts |
+| `install-project.sh` | Initializes a product and installs `sweai-builder` as a pinned `.ai-engineering` submodule |
+| `ROADMAP.md` | Current scope, known gaps, next versions, and explicit non-goals |
 
 The canonical source is the separate `sweai-builder` repository. Product repositories contain only `.gitmodules`, the pinned `.ai-engineering` gitlink, and small project-root loader or provider artifacts generated from the approved templates.
 

@@ -38,11 +38,11 @@ For an organisation-owned repository, inspect the intended organisation and its 
 
 Apply this compatibility matrix:
 
-| Repository visibility | GitHub plan                     | Branch rulesets and protected branches |
-| --------------------- | ------------------------------- | -------------------------------------- |
-| Public                | GitHub Free or higher           | Supported                              |
-| Private               | GitHub Pro, Team, or Enterprise | Supported                              |
-| Private               | GitHub Free                     | Not supported                          |
+| Repository visibility | GitHub plan | Branch rulesets and protected branches |
+| --- | --- | --- |
+| Public | GitHub Free or higher | Supported |
+| Private | GitHub Pro, Team, or Enterprise | Supported |
+| Private | GitHub Free | Not supported |
 
 Treat this as a baseline, not permanent truth. Verify current availability against [GitHub's ruleset documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) during preflight when network access is available.
 

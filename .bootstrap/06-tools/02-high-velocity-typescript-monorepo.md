@@ -12,15 +12,15 @@ This optional profile implements a contract-first, fleet-capable delivery system
 
 ## Structural defaults
 
-| Concern             | Candidate implementation                                                                  |
-| ------------------- | ----------------------------------------------------------------------------------------- |
-| Repository          | TypeScript monorepo with workspace-aware package manager and task runner                  |
-| Shared contracts    | One package for TypeScript types, Zod schemas, ports, and stable fixtures                 |
-| Service integration | HTTP or another explicit protocol; no direct service-internal imports                     |
-| Persistence         | One owned persistence model per stateful service; no unapproved cross-service data access |
-| Authentication      | Shared, read-only platform libraries or services with explicit authorization policy       |
-| Feature release     | Central feature flags; incomplete features deploy dark                                    |
-| Agent isolation     | Git worktree or equivalent workspace per concurrent task                                  |
+| Concern | Candidate implementation |
+| --- | --- |
+| Repository | TypeScript monorepo with workspace-aware package manager and task runner |
+| Shared contracts | One package for TypeScript types, Zod schemas, ports, and stable fixtures |
+| Service integration | HTTP or another explicit protocol; no direct service-internal imports |
+| Persistence | One owned persistence model per stateful service; no unapproved cross-service data access |
+| Authentication | Shared, read-only platform libraries or services with explicit authorization policy |
+| Feature release | Central feature flags; incomplete features deploy dark |
+| Agent isolation | Git worktree or equivalent workspace per concurrent task |
 
 These are defaults for a deliberately distributed system, not universal architecture requirements.
 
@@ -44,17 +44,17 @@ Treat this as an example of the pattern. Do not reproduce its service count, dat
 
 Target: actionable feedback in seconds.
 
-| Guardrail    | Candidate implementation                                                                | Starting policy                                                                     |
-| ------------ | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Secrets      | Gitleaks; lockfile-managed equivalent locally when a system binary cannot be guaranteed | Block correctly shaped synthetic secrets                                            |
-| Lint         | ESLint type-aware with zero warnings                                                    | Block all errors and warnings                                                       |
-| Formatting   | Prettier                                                                                | Block drift in adopted source files                                                 |
-| Shell        | ShellCheck                                                                              | Block material findings                                                             |
-| YAML         | yamllint                                                                                | Block invalid or non-compliant configuration                                        |
-| Types        | TypeScript strict by touched workspace                                                  | Include `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes` when compatible |
-| Architecture | dependency-cruiser and/or type-aware import rules                                       | Block forbidden directions and cycles                                               |
-| Coverage     | changed-file coverage                                                                   | Start at 85% unless the project approves another threshold                          |
-| Duplication  | jscpd or equivalent                                                                     | Start below 3% in changed scope                                                     |
+| Guardrail | Candidate implementation | Starting policy |
+| --- | --- | --- |
+| Secrets | Gitleaks; lockfile-managed equivalent locally when a system binary cannot be guaranteed | Block correctly shaped synthetic secrets |
+| Lint | ESLint type-aware with zero warnings | Block all errors and warnings |
+| Formatting | Prettier | Block drift in adopted source files |
+| Shell | ShellCheck | Block material findings |
+| YAML | yamllint | Block invalid or non-compliant configuration |
+| Types | TypeScript strict by touched workspace | Include `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes` when compatible |
+| Architecture | dependency-cruiser and/or type-aware import rules | Block forbidden directions and cycles |
+| Coverage | changed-file coverage | Start at 85% unless the project approves another threshold |
+| Duplication | jscpd or equivalent | Start below 3% in changed scope |
 
 ## Pre-push gates
 

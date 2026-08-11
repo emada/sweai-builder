@@ -60,15 +60,7 @@ Never commit `evidence.json` or the rendered report. Writing a tracked evidence 
   "branch": "chore/s0-harness",
   "worktreeClean": true,
   "result": "PASS",
-  "gates": [
-    {
-      "id": "typecheck",
-      "command": "npm run typecheck",
-      "result": "PASS",
-      "exitCode": 0,
-      "durationMs": 1240
-    }
-  ]
+  "gates": [{ "id": "typecheck", "command": "npm run typecheck", "result": "PASS", "exitCode": 0, "durationMs": 1240 }]
 }
 ```
 

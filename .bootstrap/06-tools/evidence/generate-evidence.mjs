@@ -319,14 +319,10 @@ function commandVerify(options) {
     const failed = (evidence.gates ?? [])
       .filter((gate) => gate.result !== 'PASS')
       .map((gate) => gate.id);
-    fail(
-      `Evidence result is ${evidence.result}. Failing gates: ${failed.join(', ') || 'unknown'}.`,
-    );
+    fail(`Evidence result is ${evidence.result}. Failing gates: ${failed.join(', ') || 'unknown'}.`);
   }
 
-  process.stdout.write(
-    `Evidence verified for ${repository.commit} (${evidence.gates.length} gates PASS).\n`,
-  );
+  process.stdout.write(`Evidence verified for ${repository.commit} (${evidence.gates.length} gates PASS).\n`);
 }
 
 const options = parseArguments(process.argv.slice(2));

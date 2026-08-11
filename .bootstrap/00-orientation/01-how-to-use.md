@@ -47,6 +47,7 @@ PLAN.md                       # approved implementation strategy
 EXECUTION.md                  # approved autonomy and external-action envelope
 FLEET.md                      # serial-or-fleet readiness and integration evidence
 docs/quality/gates.md         # mandatory checks and required evidence
+docs/engineering/learning-log.md # how the work failed, and what guards it now
 docs/security/threat-model.md # assets, threats, controls, residual risk
 docs/privacy/assessment.md    # data, purpose, retention, processors
 docs/architecture/            # material technical decisions

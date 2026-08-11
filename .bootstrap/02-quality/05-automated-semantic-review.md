@@ -11,6 +11,23 @@ Static gates are necessary but cannot prove that a change satisfies product inte
 
 A read-only reviewer agent is an evaluation mechanism, not an implementation fleet. It is required before implementation-fleet readiness is established and does not consume an implementation-fleet slot conceptually.
 
+## Recurring classes the reviewer must look for
+
+Three defect shapes recur across products and are invisible to static gates.
+Check each explicitly rather than hoping the diff makes them obvious.
+
+1. **A claim without a check.** Any sentence in the diff — commit message,
+   document, comment — that asserts what the code does, where nothing verifies
+   it. Apply `contract:02-quality/06-claim-accuracy.md`.
+2. **A guard that cannot fail.** A test, gate, assertion, or regular expression
+   that passes because it matches nothing. Ask what would have to change for it
+   to report a failure, and prefer to try it. Apply
+   `contract:02-quality/04-control-effectiveness.md`.
+3. **A result that lands after the user moved on.** Any asynchronous work whose
+   result writes to shared state needs an answer to "what if the user did
+   something else while this was in flight?" — and the answer must be wired, not
+   described in a comment. A cancel function that nothing calls is not a guard.
+
 ## Claude reviewer isolation
 
 The reviewer is a Claude Code custom subagent defined at `.claude/agents/semantic-reviewer.md`, generated from `templates/project-root/.claude/agents/semantic-reviewer.md`. It runs with:
@@ -106,12 +123,12 @@ Never apply a suggested patch merely because a reviewer generated it. Validate t
 
 ## Severity and blocking policy
 
-| Severity | Meaning | Merge effect |
-| --- | --- | --- |
-| P0 Critical | Exploitable security/privacy failure, data loss, destructive behaviour, or fundamentally wrong outcome | Block and escalate immediately |
-| P1 High | Likely correctness, security, privacy, architecture, or acceptance-criteria failure | Block until fixed |
-| P2 Medium | Material maintainability, verification, operability, accessibility, or documentation defect | Block until fixed or explicitly accepted by the human |
-| P3 Low | Minor clarity, consistency, or optional improvement | Fix when safely in scope, otherwise explain and resolve |
+| Severity    | Meaning                                                                                                | Merge effect                                            |
+| ----------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| P0 Critical | Exploitable security/privacy failure, data loss, destructive behaviour, or fundamentally wrong outcome | Block and escalate immediately                          |
+| P1 High     | Likely correctness, security, privacy, architecture, or acceptance-criteria failure                    | Block until fixed                                       |
+| P2 Medium   | Material maintainability, verification, operability, accessibility, or documentation defect            | Block until fixed or explicitly accepted by the human   |
+| P3 Low      | Minor clarity, consistency, or optional improvement                                                    | Fix when safely in scope, otherwise explain and resolve |
 
 Provider labels such as Critical, High, Medium, and Low map to P0, P1, P2, and P3 unless repository policy defines a stricter mapping.
 

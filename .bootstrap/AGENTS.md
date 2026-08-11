@@ -233,12 +233,18 @@ Read when present and relevant:
 
 - `SPEC.md`, `PLAN.md`, and `EXECUTION.md`;
 - `docs/quality/gates.md`;
+- `docs/engineering/learning-log.md`, for the failure classes this project has already produced;
 - `docs/security/threat-model.md`;
 - `docs/privacy/assessment.md`;
 - applicable ADRs under `docs/architecture/`;
 - `contract:ROADMAP.md` for current scope, known gaps, and prohibited improvisation;
 - applicable policies under `contract:01-operating-model/` through `contract:05-delivery-architecture/`;
 - the adopted tool profile under `contract:06-tools/`.
+
+## Engineering learning
+
+Record what went wrong with the method, not only with the product, in
+`docs/engineering/learning-log.md` per `contract:01-operating-model/07-engineering-learning-loop.md`. Report the count of entries marked `propose` and not yet promoted when presenting a merge proposal. Never edit the pinned contract from a product to promote one.
 
 ## Completion condition
 

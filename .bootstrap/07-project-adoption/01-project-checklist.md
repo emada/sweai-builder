@@ -67,6 +67,7 @@
 - [ ] Define proportional quality, security, privacy, architecture, delivery, and observability controls.
 - [ ] For a compatible new web UI, adopt Tailwind CSS or record why another styling system is required.
 - [ ] Create `docs/quality/gates.md` from the gate-catalog template.
+- [ ] Create `docs/engineering/learning-log.md` with its counts derived from its own tables by a test.
 - [ ] Record the AI model, reasoning effort, interface approval mode, dynamic-workflow policy, concurrency ceiling, and spend ceiling.
 
 ## Before the first merge

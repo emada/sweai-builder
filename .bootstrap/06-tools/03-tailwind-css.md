@@ -22,18 +22,18 @@ npm install tailwindcss @tailwindcss/vite
 Register the plugin alongside the framework plugin:
 
 ```ts
-import tailwindcss from '@tailwindcss/vite'
-import { defineConfig } from 'vite'
+import tailwindcss from '@tailwindcss/vite';
+import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [tailwindcss()],
-})
+});
 ```
 
 Import Tailwind from the application stylesheet:
 
 ```css
-@import "tailwindcss";
+@import 'tailwindcss';
 ```
 
 The actual Vite configuration may contain additional plugins. Preserve their required order and behaviour.
@@ -56,7 +56,7 @@ Tailwind scans source text. Every utility must exist as a complete, statically d
 Do not construct utilities dynamically:
 
 ```tsx
-const className = `bg-${colour}-600`
+const className = `bg-${colour}-600`;
 ```
 
 Map variants to complete class strings:
@@ -65,7 +65,7 @@ Map variants to complete class strings:
 const colourClasses = {
   primary: 'bg-blue-600 text-white hover:bg-blue-500',
   danger: 'bg-red-600 text-white hover:bg-red-500',
-} as const
+} as const;
 ```
 
 - Use `@source` or `source()` only when automatic detection cannot see an approved source, such as an external component package or a monorepo workspace.

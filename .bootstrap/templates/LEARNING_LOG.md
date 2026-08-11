@@ -25,7 +25,12 @@ fail, the claim nobody could falsify, the probe that proved nothing.
 
 ## Pending promotion
 
-Entries below marked `propose` and not yet in a contract pull request: **0**.
+Entries below marked `propose` and not yet in a contract pull request:
+**<!-- derived:pending-promotion -->0<!-- /derived -->**.
+
+The number between those markers is written by the test that derives it, not by
+hand. Until that test exists the value is a placeholder, which is why the
+adoption checklist requires the test before the first merge.
 
 ---
 

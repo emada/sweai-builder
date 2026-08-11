@@ -43,49 +43,49 @@ Ordered by dependency, not by date. Each entry states the trigger that makes it 
 
 Extend `templates/EXECUTION.md` with the permissions a running system requires, each paired with the signature that must hold when the action runs. Extend the autonomy levels to cover runbook execution and rollback.
 
-*Trigger:* the first product with persistent state or a backend reaching production.
+_Trigger:_ the first product with persistent state or a backend reaching production.
 
 ### 2. Incident evidence collection
 
 A deterministic collector that runs allowlisted read-only queries and writes a fixed-schema directory before any model is involved, so an incident starts from the same packet every time and stays reconstructable afterwards. The same shape as `06-tools/evidence/collect-review-evidence.sh`, applied to runtime.
 
-*Trigger:* item 1, plus a deployed service with telemetry.
+_Trigger:_ item 1, plus a deployed service with telemetry.
 
 ### 3. Observability profile
 
 `06-tools/` profile covering instrumentation of one operation end to end, a collector boundary between the application and the storage backends, and one alert that represents user impact and carries enough context to act. Written from a product that actually needs it.
 
-*Trigger:* a product whose failure is not visible from the pull request.
+_Trigger:_ a product whose failure is not visible from the pull request.
 
 ### 4. Responder autonomy and recovery verification
 
 A bounded first-responder contract: structured output, a signature-gated action allowlist, versioned runbooks approved before the incident, and an independent recovery check. Escalation is the default path, not the failure path.
 
-*Trigger:* items 1 to 3 in place, plus a demonstrated need to act faster than a human can be reached.
+_Trigger:_ items 1 to 3 in place, plus a demonstrated need to act faster than a human can be reached.
 
 ### 5. Security-scanning profile
 
 Three layers: a deterministic scanner producing machine-readable output, a model reviewing that output as evidence rather than as a verdict, and a human deciding. Every finding carries file and line evidence, a concrete abuse path, a reproduction, and a proposed fix with a regression test.
 
-*Trigger:* a product handling personal data, authentication, or untrusted input.
+_Trigger:_ a product handling personal data, authentication, or untrusted input.
 
 ### 6. Agent capability register
 
 `03-security-privacy/04-agent-tool-data-handling.md` is an adoption gate. A standing versioned register is missing: for each capability, its provenance, read and write scope, network reach, which secrets it can see, which credential enforces that limit, and what approval it requires.
 
-*Trigger:* the first project adding an MCP server or a third-party agent extension.
+_Trigger:_ the first project adding an MCP server or a third-party agent extension.
 
 ### 7. Non-TypeScript tool profile
 
 `06-tools/` is TypeScript-only. A backend profile is needed before the contract can claim stack neutrality.
 
-*Trigger:* the first product not built in TypeScript.
+_Trigger:_ the first product not built in TypeScript.
 
 ### 8. Project initializer
 
 A scaffolding command amortizes across projects. It is deferred until there are at least two products with different stacks, so that the common part is extracted from evidence rather than guessed.
 
-*Trigger:* the second product exists and its harness is complete.
+_Trigger:_ the second product exists and its harness is complete.
 
 ## Explicit non-goals
 

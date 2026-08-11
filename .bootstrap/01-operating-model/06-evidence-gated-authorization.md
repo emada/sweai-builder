@@ -33,13 +33,13 @@ Anything else escalates with a report of what was observed, what was attempted, 
 
 Grade permission by reversibility and blast radius, not by how confident the agent is or which tool it happens to hold.
 
-| Level | Action class | Policy |
-| --- | --- | --- |
-| 0 | Read-only inspection of local or remote state | Automatic |
-| 1 | Local change: edit, run gates, create a local commit | Automatic within `EXECUTION.md` |
-| 2 | Reversible remote publication: push a branch, open or update a pull request, publish evidence or a review verdict | Automatic only while its signature holds |
-| 3 | Change to governance or shared configuration: repository rules, required status contexts, pinned dependency versions | A human reviews; never auto-merged |
-| 4 | Irreversible, production-affecting, security-relevant, procurement, or novel action | A human decides and performs it |
+| Level | Action class                                                                                                         | Policy                                   |
+| ----- | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| 0     | Read-only inspection of local or remote state                                                                        | Automatic                                |
+| 1     | Local change: edit, run gates, create a local commit                                                                 | Automatic within `EXECUTION.md`          |
+| 2     | Reversible remote publication: push a branch, open or update a pull request, publish evidence or a review verdict    | Automatic only while its signature holds |
+| 3     | Change to governance or shared configuration: repository rules, required status contexts, pinned dependency versions | A human reviews; never auto-merged       |
+| 4     | Irreversible, production-affecting, security-relevant, procurement, or novel action                                  | A human decides and performs it          |
 
 A level is a ceiling, not a grant. `EXECUTION.md` may authorize less; it may never authorize more than the signature supports.
 
@@ -47,12 +47,12 @@ A level is a ceiling, not a grant. `EXECUTION.md` may authorize less; it may nev
 
 Each of these is already enforced by code, and each is an instance of the same primitive:
 
-| Signature | Holds when | Enforced by |
-| --- | --- | --- |
-| `evidence-current` | The evidence commit equals `HEAD`, the worktree is clean, and every declared gate passed | `06-tools/evidence/generate-evidence.mjs verify` |
-| `review-current` | The review report names the current pull-request head and records `Verdict: PASS` | `06-tools/github/publish-claude-review.sh` |
-| `ruleset-verified` | The live ruleset read back through the provider API satisfies the baseline protection assertions | `06-tools/github/apply-repository-ruleset.sh` |
-| `installation-valid` | `.ai-engineering` is index mode `160000`, its commit is initialized, and both loader layers are readable | `install-project.sh`, Phase 0 |
+| Signature            | Holds when                                                                                               | Enforced by                                      |
+| -------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| `evidence-current`   | The evidence commit equals `HEAD`, the worktree is clean, and every declared gate passed                 | `06-tools/evidence/generate-evidence.mjs verify` |
+| `review-current`     | The review report names the current pull-request head and records `Verdict: PASS`                        | `06-tools/github/publish-claude-review.sh`       |
+| `ruleset-verified`   | The live ruleset read back through the provider API satisfies the baseline protection assertions         | `06-tools/github/apply-repository-ruleset.sh`    |
+| `installation-valid` | `.ai-engineering` is index mode `160000`, its commit is initialized, and both loader layers are readable | `install-project.sh`, Phase 0                    |
 
 When a new authorized action is introduced, name its signature and implement the check before granting the action, not after.
 

@@ -69,11 +69,20 @@ Then list findings ordered by `P0 Critical`, `P1 High`, `P2 Medium`, then `P3 Lo
 
 Also report test or negative-probe gaps and residual uncertainty.
 
-When the review passes without findings, the report is exactly:
+When the review passes without findings, the report keeps the header and adds
+nothing else:
 
 ```text
+Reviewed base: BASE_SHA
+Reviewed head: HEAD_SHA
 Verdict: PASS
+
 No findings.
 ```
+
+The header is required in every report, including this one:
+`06-tools/github/publish-claude-review.sh` refuses a report without
+`Reviewed head:`, because a verdict that does not name the commit it judged
+cannot be bound to one.
 
 Do not produce stylistic suggestions already enforced by formatters or linters. Do not include secrets or raw internal reasoning; this report may be published verbatim to the pull request. Do not implement the fixes in this review.

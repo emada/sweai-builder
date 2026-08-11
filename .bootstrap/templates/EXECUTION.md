@@ -55,11 +55,11 @@ Complete this section before reading `GOAL.md`. Both `gh` and `vercel` must be i
 
 Apply `01-operating-model/06-evidence-gated-authorization.md`. Every `Yes` below is a ceiling, not a grant: the action is permitted only while its named signature holds at the moment it runs.
 
-| Action | Required signature | Enforced by |
-| --- | --- | --- |
-| Publish gate evidence | `evidence-current` | `06-tools/evidence/generate-evidence.mjs verify` |
-| Publish a review verdict | `review-current` | `06-tools/github/publish-claude-review.sh` |
-| Apply repository governance | `ruleset-verified` | `06-tools/github/apply-repository-ruleset.sh` |
+| Action                      | Required signature | Enforced by                                      |
+| --------------------------- | ------------------ | ------------------------------------------------ |
+| Publish gate evidence       | `evidence-current` | `06-tools/evidence/generate-evidence.mjs verify` |
+| Publish a review verdict    | `review-current`   | `06-tools/github/publish-claude-review.sh`       |
+| Apply repository governance | `ruleset-verified` | `06-tools/github/apply-repository-ruleset.sh`    |
 
 - Highest autonomy level authorized: 0 / 1 / 2 / 3
 - New actions introduced without a named signature: None
@@ -178,8 +178,8 @@ Never write credentials or secret values into this file.
 For every external service required by the specification, record release readiness:
 
 | Service | Purpose | Development/preview access | Production access | Terms and limits verified | Cost | Human action | Blocking boundary |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |  |
+| ------- | ------- | -------------------------- | ----------------- | ------------------------- | ---- | ------------ | ----------------- |
+|         |         |                            |                   |                           |      |              |                   |
 
 ## Stop conditions
 

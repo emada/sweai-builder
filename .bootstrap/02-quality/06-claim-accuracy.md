@@ -1,7 +1,7 @@
 # Claim accuracy
 
-The largest defect class an agent produces is not a broken function. It is a
-sentence that asserts what the code does not do — in a commit message, a
+The largest defect class observed in the first product to record them is not a
+broken function. It is a sentence that asserts what the code does not do — in a commit message, a
 specification, a gate register, or a review reply. It costs a review round every
 time, it survives the code it described, and no test catches it by default.
 
@@ -22,14 +22,20 @@ Where a document quotes a derived figure back in prose, that repetition is part
 of the claim and must be checked too. A table corrected without its prose is the
 document contradicting itself, which is worse than either version alone.
 
+This applies to the contract itself. Run `06-tools/check-contract-links.sh`
+after adding, renaming, or removing a contract file, and before asserting in a
+commit message that its references resolve. The script exists because that
+assertion was once made from a hand-run command that reported a false positive
+on a trailing full stop.
+
 ## Verify a scripted edit applied
 
 A find-and-replace that matches nothing exits successfully. A commit message
 written before the file is read back then describes work that does not exist.
 
 Assert that a substitution applied and read the result before writing anything
-that depends on it. This has produced false commit messages in practice, and the
-only detector was review.
+that depends on it. This has produced false commit messages in
+practice, and review was the detector in every case recorded so far.
 
 ## State what a reconstruction shows
 

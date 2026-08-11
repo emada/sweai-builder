@@ -12,20 +12,22 @@ Adopt a tool only when it:
 
 ## Required separation
 
-| Rule | Possible implementation |
-| --- | --- |
-| No secrets in Git | Gitleaks |
-| No known critical dependency vulnerabilities | OSV-Scanner, npm audit |
-| No type errors | TypeScript strict |
-| Enforced boundaries and no new cycles | dependency-cruiser, madge, type-aware ESLint rules |
-| Effective tests | Stryker |
-| Repository quality gate | SonarCloud or equivalent |
-| Advanced SAST | CodeQL, Semgrep, or equivalent |
-| License policy | license-checker or equivalent policy tooling |
+| Rule                                         | Possible implementation                            |
+| -------------------------------------------- | -------------------------------------------------- |
+| No secrets in Git                            | Gitleaks                                           |
+| No known critical dependency vulnerabilities | OSV-Scanner, npm audit                             |
+| No type errors                               | TypeScript strict                                  |
+| Enforced boundaries and no new cycles        | dependency-cruiser, madge, type-aware ESLint rules |
+| Effective tests                              | Stryker                                            |
+| Repository quality gate                      | SonarCloud or equivalent                           |
+| Advanced SAST                                | CodeQL, Semgrep, or equivalent                     |
+| License policy                               | license-checker or equivalent policy tooling       |
 
 Changing a tool does not change the rule. It only changes the control implementation.
 
 ## Profiles
+
+- `check-contract-links.sh` — verifies every `contract:` reference in this contract resolves to a file. Run it after adding, renaming, or removing a contract file.
 
 - `provider-cli-preflight.sh`: mandatory readiness and privacy setup for the baseline GitHub and Vercel operator CLIs; it disables Vercel CLI telemetry and verifies both authenticated identities.
 - `01-typescript-web-profile.md`: baseline for a small TypeScript web application.

@@ -2,18 +2,18 @@
 
 Roles are responsibilities. They do not require separate models or processes.
 
-| Role | Responsibility | Must not decide alone |
-| --- | --- | --- |
-| Lead agent | Assist discovery, draft specifications and plans, deliver the first slice | Product direction, approval, or risk acceptance |
-| Orchestrator | Decompose work, coordinate agents, consolidate evidence | Product direction, risk acceptance, or merge approval |
-| Contract owner | Coordinate changes to shared schemas, types, ports, and protocols | Unilateral breaking changes during parallel work |
-| Platform implementer | Build shared auth, flags, telemetry, and delivery capabilities | Product policy or risk acceptance |
-| Researcher | Inspect code, requirements, and failures | Production changes |
-| Implementer | Produce a bounded change | Approval of its own change |
-| Tester | Build and challenge verification | Whether the solution provides user value |
+| Role                        | Responsibility                                                                                                              | Must not decide alone                                                              |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Lead agent                  | Assist discovery, draft specifications and plans, deliver the first slice                                                   | Product direction, approval, or risk acceptance                                    |
+| Orchestrator                | Decompose work, coordinate agents, consolidate evidence                                                                     | Product direction, risk acceptance, or merge approval                              |
+| Contract owner              | Coordinate changes to shared schemas, types, ports, and protocols                                                           | Unilateral breaking changes during parallel work                                   |
+| Platform implementer        | Build shared auth, flags, telemetry, and delivery capabilities                                                              | Product policy or risk acceptance                                                  |
+| Researcher                  | Inspect code, requirements, and failures                                                                                    | Production changes                                                                 |
+| Implementer                 | Produce a bounded change                                                                                                    | Approval of its own change                                                         |
+| Tester                      | Build and challenge verification                                                                                            | Whether the solution provides user value                                           |
 | Specialized Claude reviewer | Use a fresh, read-only evaluation context to inspect the actual diff and evidence; classify findings and verify corrections | Business priorities, risk acceptance, or implementation of the change under review |
-| Security reviewer | Identify attack surfaces and missing controls | Risk acceptance on behalf of the organisation |
-| Privacy reviewer | Map data and processing risks | Legal basis or final legal decision |
+| Security reviewer           | Identify attack surfaces and missing controls                                                                               | Risk acceptance on behalf of the organisation                                      |
+| Privacy reviewer            | Map data and processing risks                                                                                               | Legal basis or final legal decision                                                |
 
 ## Independence rule
 

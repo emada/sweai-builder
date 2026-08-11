@@ -70,11 +70,19 @@ Order findings by `P0 Critical`, `P1 High`, `P2 Medium`, then `P3 Low`. For each
 
 Also report test or negative-probe gaps and residual uncertainty.
 
-When there are no findings, the report is exactly:
+When there are no findings, the report keeps the header and adds nothing else:
 
 ```text
+Reviewed base: BASE_SHA
+Reviewed head: HEAD_SHA
 Verdict: PASS
+
 No findings.
 ```
+
+The header is required in every report, including this one:
+`06-tools/github/publish-claude-review.sh` refuses a report without
+`Reviewed head:`, because a verdict that does not name the commit it judged
+cannot be bound to one.
 
 Do not report style issues already enforced by formatters or linters. Do not include secrets or raw internal reasoning; the report may be published verbatim to the pull request. Return findings to the lead agent; do not implement them in this review.

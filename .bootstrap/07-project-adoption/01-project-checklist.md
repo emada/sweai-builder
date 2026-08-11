@@ -76,7 +76,7 @@
 - [ ] Secret commits are blocked.
 - [ ] CI runs reproducible checks.
 - [ ] `docs/engineering/learning-log.md` derives its counts from its own tables by a test
-- [ ] Every mandatory gate has passed a safe negative probe and a clean rerun.
+- [ ] Every mandatory gate has passed a safe negative probe and a clean rerun, or a named exception with recorded human risk acceptance under `contract:02-quality/04-control-effectiveness.md`.
 - [ ] Controls fail closed when parsers, resolvers, scopes, or required binaries are unavailable.
 - [ ] `main` remains deployable.
 - [ ] A safe way exists to preview or test the change.

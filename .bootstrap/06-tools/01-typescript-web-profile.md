@@ -2,23 +2,23 @@
 
 This is a reference profile. It is not a mandatory list and not a recommendation to install everything on day one.
 
-| Guardrail | Possible implementation | Suggested initial layer |
-| --- | --- | --- |
-| Typing | TypeScript strict | development / pre-commit |
-| Style and code quality | ESLint + Prettier | development / pre-commit |
-| UI styling | Tailwind CSS v4 with `@tailwindcss/vite` | build + browser verification |
-| External contracts | Zod | application + tests |
-| Unit/integration tests | Vitest or equivalent | pre-push / CI |
-| Browser tests | Playwright or equivalent | CI |
-| Mutation testing | Stryker | scheduled or targeted CI |
-| Secrets | Gitleaks | pre-commit + CI |
-| SCA | OSV-Scanner + npm audit | CI |
-| SAST | CodeQL, Semgrep, or SonarCloud | CI |
-| Duplication | jscpd | CI |
-| Boundaries and cycles | dependency-cruiser, madge, or type-aware ESLint rules | pre-commit / CI |
-| Shell | ShellCheck | CI |
-| YAML | yamllint | CI |
-| Deployment/preview | Vercel or equivalent | CI / pull request |
+| Guardrail              | Possible implementation                               | Suggested initial layer      |
+| ---------------------- | ----------------------------------------------------- | ---------------------------- |
+| Typing                 | TypeScript strict                                     | development / pre-commit     |
+| Style and code quality | ESLint + Prettier                                     | development / pre-commit     |
+| UI styling             | Tailwind CSS v4 with `@tailwindcss/vite`              | build + browser verification |
+| External contracts     | Zod                                                   | application + tests          |
+| Unit/integration tests | Vitest or equivalent                                  | pre-push / CI                |
+| Browser tests          | Playwright or equivalent                              | CI                           |
+| Mutation testing       | Stryker                                               | scheduled or targeted CI     |
+| Secrets                | Gitleaks                                              | pre-commit + CI              |
+| SCA                    | OSV-Scanner + npm audit                               | CI                           |
+| SAST                   | CodeQL, Semgrep, or SonarCloud                        | CI                           |
+| Duplication            | jscpd                                                 | CI                           |
+| Boundaries and cycles  | dependency-cruiser, madge, or type-aware ESLint rules | pre-commit / CI              |
+| Shell                  | ShellCheck                                            | CI                           |
+| YAML                   | yamllint                                              | CI                           |
+| Deployment/preview     | Vercel or equivalent                                  | CI / pull request            |
 
 ## Adoption order
 

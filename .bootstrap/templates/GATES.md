@@ -11,36 +11,38 @@
 
 For each gate, record:
 
-| Field | Value |
-| --- | --- |
-| Name | |
-| Controlled risk | |
-| Tool or implementation | |
-| Layer | editor / pre-commit / pre-push / merge CI / scheduled / post-deploy |
-| Scope | |
-| Threshold | |
-| Blocking | Yes / No |
-| Command or workflow | |
-| Negative probe | |
-| Expected diagnostic and exit | |
-| Last proven | |
-| Owner | |
-| Remediation | |
-| Exception | |
+| Field                         | Value                                                               |
+| ----------------------------- | ------------------------------------------------------------------- |
+| Name                          |                                                                     |
+| Controlled risk               |                                                                     |
+| Tool or implementation        |                                                                     |
+| Layer                         | editor / pre-commit / pre-push / merge CI / scheduled / post-deploy |
+| Scope                         |                                                                     |
+| Threshold                     |                                                                     |
+| Blocking                      | Yes / No                                                            |
+| Command or workflow           |                                                                     |
+| Negative probe                |                                                                     |
+| Probe input                   |                                                                     |
+| Exception and accepting human |                                                                     |
+| Expected diagnostic and exit  |                                                                     |
+| Last proven                   |                                                                     |
+| Owner                         |                                                                     |
+| Remediation                   |                                                                     |
+| Exception                     |                                                                     |
 
 ## External control evidence
 
 For each adopted external repository or deployment control, record:
 
-| Field | Value |
-| --- | --- |
-| Provider and resource | |
-| Desired-state file | |
-| Authorized apply mechanism | |
-| Live resource identifier or URL | |
-| Material fields verified | |
-| Last verified | |
-| Drift response | |
+| Field                           | Value |
+| ------------------------------- | ----- |
+| Provider and resource           |       |
+| Desired-state file              |       |
+| Authorized apply mechanism      |       |
+| Live resource identifier or URL |       |
+| Material fields verified        |       |
+| Last verified                   |       |
+| Drift response                  |       |
 
 ## Layer targets
 

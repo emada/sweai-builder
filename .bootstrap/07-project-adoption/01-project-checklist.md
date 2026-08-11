@@ -75,7 +75,7 @@
 - [ ] Types, formatting, lint, and baseline tests work.
 - [ ] Secret commits are blocked.
 - [ ] CI runs reproducible checks.
-- [ ] `docs/engineering/learning-log.md` derives its counts from its own tables by a test
+- [ ] `docs/engineering/learning-log.md` has a test that derives its counts from its own tables and fails when the stated value disagrees.
 - [ ] Every mandatory gate has passed a safe negative probe and a clean rerun, or a named exception with recorded human risk acceptance under `contract:02-quality/04-control-effectiveness.md`.
 - [ ] Controls fail closed when parsers, resolvers, scopes, or required binaries are unavailable.
 - [ ] `main` remains deployable.

@@ -28,9 +28,12 @@ fail, the claim nobody could falsify, the probe that proved nothing.
 Entries below marked `propose` and not yet in a contract pull request:
 **<!-- derived:pending-promotion -->0<!-- /derived -->**.
 
-The number between those markers is written by the test that derives it, not by
-hand. Until that test exists the value is a placeholder, which is why the
-adoption checklist requires the test before the first merge.
+The number between those markers is **asserted** by a test, not written by one.
+The test derives the count from the entries table and fails when the two
+disagree; a test that rewrote the value would never report a stale count, which
+is the guard-that-cannot-fail class this contract makes a mandatory reviewer
+check. Until that test exists the value is a placeholder, which is why the
+adoption checklist requires it before the first merge.
 
 ---
 

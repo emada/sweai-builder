@@ -3,7 +3,7 @@
 ## Policy
 
 - Mandatory gates block their promotion boundary.
-- Every mandatory gate has a safe negative probe.
+- Every mandatory gate has a safe negative probe, or a named exception with recorded human risk acceptance under `contract:02-quality/04-control-effectiveness.md`.
 - A gate that cannot inspect its intended scope fails closed.
 - The protected delivery pipeline is the only production path when adopted.
 
@@ -23,7 +23,7 @@ For each gate, record:
 | Command or workflow | |
 | Negative probe | |
 | Probe input | |
-| Exception and accepting human | |
+| Unprobed exception and accepting human | |
 | Expected diagnostic and exit | |
 | Last proven | |
 | Owner | |

@@ -26,8 +26,8 @@ Adopt a tool only when it:
 Changing a tool does not change the rule. It only changes the control implementation.
 
 ## Profiles
-- `check-contract-links.sh` — verifies every `contract:` reference in this contract resolves to a file. Run it after adding, renaming, or removing a contract file.
 
+- `check-contract-links.sh`: verifies every `contract:` reference in this contract resolves to a file. Run it after adding, renaming, or removing a contract file.
 - `provider-cli-preflight.sh`: mandatory readiness and privacy setup for the baseline GitHub and Vercel operator CLIs; it disables Vercel CLI telemetry and verifies both authenticated identities.
 - `01-typescript-web-profile.md`: baseline for a small TypeScript web application.
 - `02-high-velocity-typescript-monorepo.md`: optional contract-first profile for a fleet-capable monorepo.

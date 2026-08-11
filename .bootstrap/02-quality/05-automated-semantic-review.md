@@ -13,8 +13,9 @@ A read-only reviewer agent is an evaluation mechanism, not an implementation fle
 
 ## Recurring classes the reviewer must look for
 
-Three defect shapes recur across products and are invisible to static gates.
-Check each explicitly rather than hoping the diff makes them obvious.
+Three defect shapes recurred throughout the first product to record them, and
+are invisible to static gates. Check each explicitly rather than hoping the diff
+makes them obvious.
 
 1. **A claim without a check.** Any sentence in the diff — commit message,
    document, comment — that asserts what the code does, where nothing verifies
@@ -80,6 +81,7 @@ Review the actual diff and supporting evidence, not only the implementer's summa
 - accidental scope expansion, dead code, and misleading abstractions;
 - non-English committed or provider-published engineering artifacts;
 - submodule integrity when `.ai-engineering` changes: mode `160000`, a reachable pinned commit, both readable loader layers, and no symlink or vendored `.bootstrap/` copy.
+- the three recurring classes named above: a claim without a check, a guard that cannot fail, and a result that lands after the user moved on.
 
 ## Report contract
 
@@ -100,12 +102,17 @@ Findings are ordered by `P0 Critical`, `P1 High`, `P2 Medium`, then `P3 Low`. Ea
 - smallest safe correction;
 - missing regression evidence where applicable.
 
-When the review produces no findings, the report is exactly:
+When the review produces no findings, the report keeps the header and adds the verdict:
 
 ```text
+Reviewed base: <base sha>
+Reviewed head: <head sha>
 Verdict: PASS
+
 No findings.
 ```
+
+The header is required in every report, including this one. `06-tools/github/publish-claude-review.sh` refuses a report without `Reviewed head:`, because a verdict that does not name the commit it judged cannot be bound to one.
 
 Do not report style issues already enforced by formatters or linters. Do not publish secrets or raw internal reasoning.
 

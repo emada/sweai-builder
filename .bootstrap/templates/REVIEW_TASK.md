@@ -44,6 +44,9 @@ Evaluate:
 7. accessibility, performance, observability, operations, and rollback where applicable;
 8. accidental scope expansion and repository-language violations;
 9. `.ai-engineering` submodule integrity when it changes: mode `160000`, a reachable pinned commit, readable `.ai-engineering/AGENTS.md` and `.ai-engineering/.bootstrap/AGENTS.md`, and no symlink, vendored copy, or product-owned `.bootstrap/`.
+10. **a claim without a check** — a sentence asserting what the code does where nothing verifies it;
+11. **a guard that cannot fail** — a check that passes because it matches nothing;
+12. **a result that lands after the user moved on** — async work writing to shared state with no answer for the user having moved; a cancel function nothing calls is not a guard.
 
 ## Output contract
 

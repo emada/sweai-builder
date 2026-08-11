@@ -8,8 +8,10 @@ down.**
 
 Every project produces defects that are not about the product at all: a document
 asserting what the code does not do, a gate that passes because it matches
-nothing, a probe that proved nothing. Those recur across products, because they
-are properties of how agents work rather than of any one codebase.
+nothing, a probe that proved nothing. They are expected to recur across
+products, because they are properties of how agents work rather than of any one
+codebase — but the evidence so far is one product's log, and this file is how
+that stops being true.
 
 ## Required record
 
@@ -29,7 +31,10 @@ Each entry states:
   must name it directly — a reference to another entry breaks the moment that
   entry changes, and cannot be checked mechanically.
 - **Scope**: `local` if the lesson is about this product, `propose` if it is
-  general, `promoted` once it is in a contract pull request.
+  general, `promoted` once it is in a contract pull request. A `promoted` entry
+  names the contract file it landed in. Where promotion found the lesson already
+  covered, it says `already covered by <file>` — otherwise a later reader cannot
+  tell a promoted entry from a dropped one.
 
 Counts stated in the log are derived from its own tables by a test. A
 hand-written total beside a table is the first defect class the log records.

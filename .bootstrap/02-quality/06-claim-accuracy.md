@@ -78,7 +78,9 @@ mechanism chosen to end it.
 
 Reuse the marker pair this contract already uses for derived values —
 `<!-- derived:name -->` and `<!-- /derived -->` in
-`contract:templates/LEARNING_LOG.md` — naming the span rather than the value:
+`contract:templates/LEARNING_LOG.md` — naming the span in both markers rather
+than the value, so a file can carry more than one span and the duplicate check
+below stays per-span:
 `<!-- non-goals:list -->` … `<!-- /non-goals:list -->`. Fail when either marker
 is absent or appears more than once; a duplicated opening marker widens the span
 from the other direction.

@@ -45,12 +45,13 @@ Use synthetic, non-sensitive fixtures. Never probe with real credentials or prod
 
 ## Probe hygiene
 
-A probe that passes proves nothing until you know **why** it passed. Four ways a probe was observed to prove nothing while being recorded as evidence — all four within a single product, which is what raised them here:
+A probe that passes proves nothing until you know **why** it passed. Five ways a probe or a check was observed to prove nothing while being recorded as evidence — all five within a single product, which is what raised them here:
 
 - **The input was one the gate is right to ignore.** A planted secret drawn from a vendor's own documentation is allowlisted by scanners by design. The gate did not fail to reject it; it correctly declined to. Record the probe's _input_ alongside its verdict, so a reader can tell the difference.
 - **The artifact was stale.** A probe run against a cached build, a reused preview server, or a previous container tests the code the probe was meant to change. Rebuild, or verify the artifact carries the change, before believing the result.
 - **The fixture could not break the thing it guards.** A layout probe built from hyphenated words cannot test unbreakable text, because the renderer breaks on hyphens. A fixture must be capable of producing the failure the gate exists to catch.
 - **The probe tested a copy of the mechanism.** When a check and its own tests hold separate copies of the same patterns, mutating the live one leaves the tests green. Probe the code that runs, not a duplicate of it.
+- **The check read something the environment it runs in does not have.** A test that resolves a path inside a private submodule passes where the submodule is initialized and fails everywhere else — not because the thing it guards broke, but because the thing it reads is absent. Verify a new check in the environment that will run it, not only in the one that wrote it.
 
 "The logs already show it" is not a probe. Deployment logs, passing runs, and green boards show that a control _succeeded_; they say nothing about whether it _rejects_. Those are different claims and only the second is what a gate is for.
 

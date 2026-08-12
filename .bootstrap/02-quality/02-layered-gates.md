@@ -20,3 +20,4 @@ Run each check at the cheapest layer that provides sufficient confidence.
 - Put slow checks in the correct layer. Do not turn commits into a waiting ritual.
 - Keep `main` protected and deployable.
 - Change owners fix material violations in their changed scope. They do not inherit unlimited repository debt.
+- A check runs where its inputs exist. First make the input available in the layer that must run the check; scope the check only where it cannot be. Name the blocking layer that does run it, in the gate's `Layer` and `Blocking` fields under `contract:templates/GATES.md` — a check scoped out of every blocking layer is a recorded exception, not a gate, and needs the risk acceptance `contract:02-quality/04-control-effectiveness.md` requires.

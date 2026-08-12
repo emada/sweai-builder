@@ -29,7 +29,10 @@ assertion was once made from a hand-run command that reported a false positive
 on a trailing full stop.
 
 Run `06-tools/check-contract-counts.sh` after adding to or removing from any
-list this contract counts in prose. That script exists for the same reason one
+list this contract closes with "— all N". That is the shape it reads, and the
+instruction says so rather than promising coverage the tool does not have: a
+list counted in some other phrasing is not looked at, and a green run would
+otherwise be read as having checked it. That script exists for the same reason one
 file back: the probe-hygiene list grew from four entries to five and the two
 sentences introducing it had to be corrected by hand, with nothing to catch the
 one that was forgotten. A contract that tells products to derive their counts

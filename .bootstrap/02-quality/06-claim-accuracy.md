@@ -28,6 +28,13 @@ commit message that its references resolve. The script exists because that
 assertion was once made from a hand-run command that reported a false positive
 on a trailing full stop.
 
+Run `06-tools/check-contract-counts.sh` after adding to or removing from any
+list this contract counts in prose. That script exists for the same reason one
+file back: the probe-hygiene list grew from four entries to five and the two
+sentences introducing it had to be corrected by hand, with nothing to catch the
+one that was forgotten. A contract that tells products to derive their counts
+and writes its own by hand is asserting the rule rather than following it.
+
 ## Verify a scripted edit applied
 
 A find-and-replace that matches nothing exits successfully. A commit message

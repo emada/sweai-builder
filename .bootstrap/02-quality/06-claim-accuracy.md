@@ -20,7 +20,38 @@ or which criteria are met.
 
 Where a document quotes a derived figure back in prose, that repetition is part
 of the claim and must be checked too. A table corrected without its prose is the
-document contradicting itself, which is worse than either version alone.
+document contradicting itself, which is worse than either version alone. Check
+every wording of it, in every document, not the one you remember writing: a
+figure repeated three times in the file it is derived from, with only one copy
+bound to the source, means closing the gap corrects one sentence and leaves the
+others standing.
+
+Derive from the artifact that holds the fact, never from another statement of
+it. Two documents asserted to agree on the same number agree with each other and
+with nothing else — the day the underlying state changes, both are false and the
+check is green. If the assertion does not read the table, the config, or the
+code, it is not a derivation.
+
+## Mark the span a prose claim covers
+
+"That is the whole of the list above" is a completeness claim, and checking it
+means deciding which text counts as the list. That decision is where this fails.
+A span inferred from the document's own shape — the file, the section, the
+paragraph, the sentence — can be defeated by ordinary editing, because the prose
+that satisfies the claim sits next to the claim. A word deleted from the list
+but still present in the sentence beneath it passes every inferred span in turn,
+and each narrowing looks like the fix until the next reflow.
+
+Mark the span instead. An HTML comment around the text the claim covers cannot
+be reflowed, moved by a heading, or absorbed by a rewrap, and the check reads
+between the markers. Require both markers: splitting on a closing marker that is
+not there returns the rest of the file, which is the same silent widening in the
+mechanism chosen to end it.
+
+Then pin the span with a fixture holding the arrangement that shielded the
+claim, not merely one where the claim is true. A guard over prose needs a case
+it demonstrably rejects, and that case is the shielding arrangement — the
+missing word was being caught all along.
 
 This applies to the contract itself. Run `06-tools/check-contract-links.sh`
 after adding, renaming, or removing a contract file, and before asserting in a
